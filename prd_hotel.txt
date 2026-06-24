@@ -1,0 +1,899 @@
+# Hotel Management System (HMS) - Hotel Ayla
+
+Version: 1.0
+Project Owner: Hotel Ayla
+Technology: Laravel 13, MySQL, Tailwind CSS, Laravel Breeze
+dan juga prevent back 
+---
+
+# 1. PROJECT OVERVIEW
+
+## Project Name
+
+Hotel Management System (HMS) - Hotel ayla
+
+## Project Background
+
+Hotel Ayla membutuhkan sistem terintegrasi untuk mengelola operasional hotel secara digital, mulai dari reservasi kamar, check-in/check-out, pengelolaan tamu, status kamar, layanan laundry, pemesanan makanan dan minuman, hingga pelaporan pendapatan.
+
+Sistem ini akan menggantikan proses manual sehingga operasional hotel menjadi lebih cepat, akurat, terdokumentasi, dan mudah dipantau oleh manajemen.
+
+## Project Goals
+
+* Mengelola reservasi hotel secara terpusat
+* Mengelola data tamu
+* Mengelola status kamar secara realtime
+* Mengelola proses check-in dan check-out
+* Mengelola laundry request
+* Mengelola food & beverage request
+* Mengelola pembayaran
+* Menghasilkan laporan operasional dan keuangan
+* Mempermudah monitoring hotel melalui dashboard
+
+---
+
+# 2. USER ROLES
+
+## Administrator
+
+Hak Akses:
+
+* Full Access
+* Manajemen User
+* Manajemen Role & Permission
+* Master Data
+* Konfigurasi Sistem
+* Laporan
+* Dashboard
+
+---
+
+## Front Office (FO)
+
+Hak Akses:
+
+* Dashboard
+* Data Tamu
+* Reservasi
+* Check In
+* Check Out
+* Status Kamar
+* Request Laundry
+* Request Food & Beverage
+* Invoice
+* Pembayaran
+
+---
+
+## Housekeeping
+
+Hak Akses:
+
+* Dashboard
+* Room Inspection
+* Laundry Request
+* Status Kamar
+* Riwayat Pemeriksaan
+
+---
+
+## Food and Beverage (FnB)
+
+Hak Akses:
+
+* Dashboard
+* Daftar Pesanan Makanan
+* Update Status Pesanan
+* Riwayat Pesanan
+
+---
+
+# 3. MASTER DATA
+
+## 3.1 Tipe Kamar
+
+### Standard Room
+
+Deskripsi:
+
+Kamar standar untuk tamu individu maupun pasangan.
+
+Kapasitas:
+
+* 2 Dewasa
+
+Fasilitas:
+
+* Queen Bed
+* AC
+* TV
+* WiFi
+* Air Mineral
+* Bathroom
+
+Estimasi Harga:
+
+Rp350.000 - Rp500.000
+
+Breakfast:
+
+Tidak termasuk
+
+---
+
+### Deluxe Room
+
+Kapasitas:
+
+* 2 Dewasa
+* 1 Anak
+
+Fasilitas:
+
+* Queen Bed
+* Smart TV
+* AC
+* WiFi
+* Air Panas
+* Mini Refrigerator
+
+Estimasi Harga:
+
+Rp650.000 - Rp850.000
+
+Breakfast:
+
+Termasuk 2 Pax
+
+---
+
+### Superior Room
+
+Kapasitas:
+
+* 2 Dewasa
+* 1 Anak
+
+Fasilitas:
+
+* King Bed
+* Smart TV
+* AC
+* WiFi
+* Mini Fridge
+* Coffee Maker
+
+Estimasi Harga:
+
+Rp700.000 - Rp950.000
+
+Breakfast:
+
+Termasuk 2 Pax
+
+---
+
+### Studio Room
+
+Kapasitas:
+
+* 2 Dewasa
+
+Fasilitas:
+
+* Living Area
+* Kitchenette
+* Smart TV
+* WiFi
+* AC
+
+Estimasi Harga:
+
+Rp800.000 - Rp1.100.000
+
+Breakfast:
+
+Termasuk 2 Pax
+
+---
+
+### Suite Room
+
+Kapasitas:
+
+* 4 Dewasa
+
+Fasilitas:
+
+* Living Room
+* King Bed
+* Bathtub
+* Smart TV
+* Mini Bar
+* Coffee Maker
+
+Estimasi Harga:
+
+Rp1.500.000 - Rp2.500.000
+
+Breakfast:
+
+Termasuk 4 Pax
+
+---
+
+### Connecting Room
+
+Kapasitas:
+
+* 4-6 Orang
+
+Fasilitas:
+
+* 2 Kamar Terhubung
+* 2 Bathroom
+* Smart TV
+* WiFi
+* AC
+
+Estimasi Harga:
+
+Rp1.800.000 - Rp3.000.000
+
+Breakfast:
+
+Termasuk 4 Pax
+
+---
+
+## Extra Bed
+
+Biaya Tambahan:
+
+Rp150.000 - Rp250.000 / malam
+
+Fasilitas:
+
+* Single Bed
+* Bantal
+* Selimut
+
+---
+
+# 4. ROOM STATUS
+
+Available
+
+Kamar siap dijual
+
+Occupied
+
+Sedang ditempati tamu
+
+Reserved
+
+Sudah dibooking
+
+Dirty
+
+Perlu dibersihkan
+
+Cleaning
+
+Sedang dibersihkan
+
+Maintenance
+
+Tidak dapat digunakan
+
+Out Of Service
+
+Tidak dapat dijual sementara
+
+---
+
+# 5. BUSINESS FLOW
+
+## A. Reservasi
+
+1. FO menerima tamu
+2. FO cek ketersediaan kamar
+3. FO memilih kamar
+4. Input data tamu
+5. Input tanggal check-in/check-out
+6. Sistem generate nomor booking
+7. Sistem menyimpan reservasi
+
+Status:
+
+Reserved
+
+---
+
+## B. Check-In
+
+1. FO mencari reservasi
+2. Verifikasi identitas tamu
+3. Input deposit jika ada
+4. Check-in
+
+Status Kamar:
+
+Occupied
+
+---
+
+## C. Food & Beverage
+
+1. Tamu menghubungi FO
+2. FO membuat pesanan
+3. Sistem kirim ke FnB
+4. FnB memproses
+5. FnB mengantar pesanan
+6. Tagihan masuk ke invoice tamu
+
+Status:
+
+Pending
+Preparing
+Delivered
+Completed
+
+---
+
+## D. Laundry
+
+1. Tamu menghubungi FO
+2. FO membuat request
+3. Housekeeping menerima request
+4. Laundry diproses
+5. Laundry dikembalikan
+6. Tagihan masuk invoice
+
+Status:
+
+Pending
+Processing
+Delivered
+Completed
+
+---
+
+## E. Check-Out
+
+1. Tamu menuju FO
+2. FO klik Request Inspection
+3. Housekeeping menerima tugas
+4. Pemeriksaan kamar
+
+Checklist:
+
+* Barang hilang
+* Kerusakan fasilitas
+* Kondisi kamar
+* Laundry tertinggal
+* Mini bar
+
+Jika ada kerusakan:
+
+Tambahkan charge
+
+Status:
+
+Dirty
+
+Setelah dibersihkan:
+
+Available
+
+---
+
+# 6. PAYMENT METHODS
+
+* Cash
+* Transfer Bank
+* QRIS
+* Credit Card
+
+Status Pembayaran:
+
+* Pending
+* Partial
+* Paid
+* Refund
+
+---
+
+# 7. INVOICE SYSTEM
+
+## Nomor Booking
+
+Format:
+
+HKJ-YYYYMMDD-RM001-00001
+
+Contoh:
+
+HKJ-20260701-101-00001
+
+---
+
+## Nomor Invoice
+
+Format:
+
+INV-YYYYMMDD-00001
+
+Contoh:
+
+INV-20260701-00001
+
+---
+
+Invoice Berisi:
+
+* Data Tamu
+* Data Kamar
+* Lama Menginap
+* Harga Kamar
+* Extra Bed
+* Laundry
+* Food & Beverage
+* Kerusakan
+* Pajak
+* Total Tagihan
+* Metode Pembayaran
+
+Fitur:
+
+* Print PDF
+* Download PDF
+
+---
+
+# 8. DASHBOARD
+
+## Administrator
+
+* Total Reservasi
+* Occupancy Rate
+* Pendapatan Hari Ini
+* Pendapatan Bulan Ini
+* Pending Checkout
+* Pending Laundry
+* Pending FnB
+
+---
+
+## Front Office
+
+* Check In Hari Ini
+* Check Out Hari Ini
+* Kamar Available
+* Kamar Occupied
+
+---
+
+## Housekeeping
+
+* Room Inspection Pending
+* Laundry Pending
+* Kamar Dirty
+
+---
+
+## FnB
+
+* Order Pending
+* Order Preparing
+* Order Delivered
+
+---
+
+# 9. REPORTS
+
+## Laporan Reservasi
+
+Filter:
+
+* Tanggal
+* Bulan
+* Tahun
+* Tipe Kamar
+
+---
+
+## Laporan Occupancy
+
+Menampilkan:
+
+* Occupancy Rate
+* Kamar Terisi
+* Kamar Kosong
+* Kamar Maintenance
+
+---
+
+## Laporan Food & Beverage
+
+Menampilkan:
+
+* Menu Terlaris
+* Total Order
+* Pendapatan FnB
+
+---
+
+## Laporan Laundry
+
+Menampilkan:
+
+* Total Laundry
+* Pendapatan Laundry
+
+---
+
+## Laporan Pendapatan
+
+Menampilkan:
+
+* Pendapatan Kamar
+* Pendapatan Laundry
+* Pendapatan FnB
+* Pendapatan Extra Bed
+
+Per Jenis Kamar:
+
+* Standard Room
+* Deluxe Room
+* Superior Room
+* Studio Room
+* Suite Room
+* Connecting Room
+
+---
+
+## Laporan Summary
+
+Menampilkan:
+
+* Total Reservasi
+* Total Tamu
+* Total Pendapatan
+* Occupancy Rate
+* Top Room Type
+* Top Food Menu
+
+---
+
+# 10. SYSTEM MENUS
+
+## Administrator
+
+Dashboard
+
+Master Data
+
+* Tipe Kamar
+* Kamar
+* Food Menu
+* Laundry Service
+* Extra Bed
+* Payment Method
+
+User Management
+
+* User
+* Role
+* Permission
+
+Transaction
+
+* Reservasi
+* Check In
+* Check Out
+
+Reports
+
+Settings
+
+---
+
+## Front Office
+
+Dashboard
+
+Guest Management
+
+* Data Tamu
+
+Reservation
+
+Room Status
+
+Laundry Request
+
+Food & Beverage Request
+
+Invoice
+
+Payment
+
+---
+
+## Housekeeping
+
+Dashboard
+
+Room Inspection
+
+Laundry Request
+
+Room Status
+
+Inspection History
+
+---
+
+## FnB
+
+Dashboard
+
+Orders
+
+Menu
+
+Order History
+
+---
+
+# 11. DATABASE DESIGN
+
+## users
+
+* id
+* role_id
+* name
+* email
+* password
+
+## roles
+
+* id
+* name
+
+## permissions
+
+* id
+* name
+
+## room_types
+
+* id
+* name
+* description
+* capacity
+* breakfast_included
+* base_price
+
+## rooms
+
+* id
+* room_number
+* room_type_id
+* floor
+* status
+
+## guests
+
+* id
+* identity_number
+* full_name
+* gender
+* phone
+* email
+* address
+
+## reservations
+
+* id
+* booking_number
+* guest_id
+* room_id
+* checkin_date
+* checkout_date
+* total_night
+* status
+
+## checkins
+
+* id
+* reservation_id
+* checkin_datetime
+* checked_by
+
+## checkouts
+
+* id
+* reservation_id
+* checkout_datetime
+* checked_by
+
+## room_inspections
+
+* id
+* reservation_id
+* inspector_id
+* inspection_date
+* room_condition
+* missing_items
+* damages
+* extra_charge
+* notes
+
+## food_categories
+
+* id
+* name
+
+## food_menus
+
+* id
+* category_id
+* menu_name
+* price
+
+## food_orders
+
+* id
+* reservation_id
+* order_date
+* status
+
+## food_order_items
+
+* id
+* order_id
+* menu_id
+* qty
+* price
+
+## laundry_services
+
+* id
+* service_name
+* price
+
+## laundry_requests
+
+* id
+* reservation_id
+* request_date
+* status
+
+## laundry_request_items
+
+* id
+* laundry_request_id
+* service_id
+* qty
+* price
+
+## payments
+
+* id
+* reservation_id
+* invoice_id
+* payment_method
+* amount
+* payment_date
+* status
+
+## invoices
+
+* id
+* invoice_number
+* reservation_id
+* subtotal
+* tax
+* grand_total
+* status
+
+## invoice_items
+
+* id
+* invoice_id
+* item_type
+* description
+* qty
+* price
+* total
+
+## room_status_logs
+
+* id
+* room_id
+* old_status
+* new_status
+* changed_by
+* created_at
+
+## audit_logs
+
+* id
+* user_id
+* module
+* action
+* description
+* created_at
+
+---
+
+# 12. FUTURE ENHANCEMENT
+
+Phase 2
+
+* Online Booking Website
+* OTA Integration
+* WhatsApp Notification
+* E-Mail Notification
+* Smart Lock Integration
+* E-Payment Gateway
+* Digital Signature Check-In
+* Mobile Application
+
+---
+
+# 13. ERD RELATIONSHIP
+
+roles
+|
+users
+
+room_types
+|
+rooms
+
+guests
+|
+reservations
+|
+checkins
+
+reservations
+|
+checkouts
+
+reservations
+|
+room_inspections
+
+reservations
+|
+food_orders
+|
+food_order_items
+|
+food_menus
+
+reservations
+|
+laundry_requests
+|
+laundry_request_items
+|
+laundry_services
+
+reservations
+|
+invoices
+|
+invoice_items
+
+invoices
+|
+payments
+
+rooms
+|
+room_status_logs
