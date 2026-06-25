@@ -53,7 +53,7 @@
                                 <ul class="space-y-2">
                                     @foreach($order->items as $item)
                                         <li class="flex justify-between text-sm">
-                                            <span class="text-slate-700 dark:text-slate-300 font-medium">{{ $item->menu->menu_name }}</span>
+                                            <span class="text-slate-700 dark:text-slate-300 font-medium">{{ str_ireplace('ayla', 'OvvO', $item->menu->menu_name) }}</span>
                                             <strong class="font-mono text-indigo-600 dark:text-indigo-400">x{{ $item->qty }}</strong>
                                         </li>
                                     @endforeach
@@ -114,7 +114,7 @@
                             </div>
                             <div class="text-xs text-slate-500 mt-2">
                                 @foreach($hist->items as $item)
-                                    <span>{{ $item->menu->menu_name }} (x{{ $item->qty }}), </span>
+                                    <span>{{ str_ireplace('ayla', 'OvvO', $item->menu->menu_name) }} (x{{ $item->qty }}), </span>
                                 @endforeach
                             </div>
                         </div>

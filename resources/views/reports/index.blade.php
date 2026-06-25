@@ -139,7 +139,7 @@
                 <tbody class="divide-y divide-slate-50 dark:divide-slate-850">
                     @forelse($topFood as $food)
                         <tr class="text-slate-700 dark:text-slate-300">
-                            <td class="py-3 font-medium">{{ str_replace('F&B Order: ', '', $food->description) }}</td>
+                            <td class="py-3 font-medium">{{ str_ireplace('ayla', 'OvvO', str_replace('F&B Order: ', '', $food->description)) }}</td>
                             <td class="py-3 text-center font-mono font-bold">{{ $food->total_qty }}</td>
                             <td class="py-3 text-right font-mono">Rp {{ number_format($food->total_sales, 0, ',', '.') }}</td>
                         </tr>

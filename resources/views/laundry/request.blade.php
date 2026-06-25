@@ -53,7 +53,7 @@
                             </div>
                             <div x-show="checked" class="flex items-center gap-2" x-transition>
                                 <label class="text-xs text-slate-400">Qty:</label>
-                                <input type="number" name="items[{{ $index }}][qty]" value="1" min="1" class="w-16 px-2 py-1 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 rounded-lg text-sm text-center">
+                                <input type="number" name="items[{{ $index }}][qty]" value="1" min="1" :disabled="!checked" class="w-16 px-2 py-1 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 rounded-lg text-sm text-center">
                             </div>
                         </div>
                     @endforeach

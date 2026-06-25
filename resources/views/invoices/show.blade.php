@@ -82,7 +82,7 @@
                 <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
                     @foreach($invoice->items as $item)
                         <tr class="hover:bg-slate-50/30 dark:hover:bg-slate-800/10 transition-colors">
-                            <td class="px-6 py-4 font-medium">{{ $item->description }}</td>
+                            <td class="px-6 py-4 font-medium">{{ str_ireplace('ayla', 'OvvO', $item->description) }}</td>
                             <td class="px-6 py-4 text-center font-mono">{{ $item->qty }}</td>
                             <td class="px-6 py-4 text-right font-mono">Rp {{ number_format($item->price, 0, ',', '.') }}</td>
                             <td class="px-6 py-4 text-right font-mono font-bold text-slate-800 dark:text-slate-200">Rp {{ number_format($item->total, 0, ',', '.') }}</td>

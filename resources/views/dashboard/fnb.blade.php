@@ -46,7 +46,7 @@
                             <ul class="space-y-2">
                                 @foreach($order->items as $item)
                                     <li class="flex justify-between text-sm">
-                                        <span class="text-slate-700 dark:text-slate-300 font-medium">{{ $item->menu->menu_name }}</span>
+                                        <span class="text-slate-700 dark:text-slate-300 font-medium">{{ str_ireplace('ayla', 'OvvO', $item->menu->menu_name) }}</span>
                                         <strong class="font-mono text-indigo-650 dark:text-indigo-400">x{{ $item->qty }}</strong>
                                     </li>
                                 @endforeach

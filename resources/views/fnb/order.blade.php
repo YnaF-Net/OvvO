@@ -49,13 +49,13 @@
                                         <div class="flex items-center gap-3">
                                             <input type="checkbox" name="items[{{ $globalIndex }}][menu_id]" value="{{ $menu->id }}" x-model="checked" class="rounded text-indigo-600 focus:ring-indigo-500">
                                             <div>
-                                                <span class="font-semibold block text-slate-850 dark:text-white">{{ $menu->menu_name }}</span>
+                                                <span class="font-semibold block text-slate-850 dark:text-white">{{ str_ireplace('ayla', 'OvvO', $menu->menu_name) }}</span>
                                                 <span class="text-xs text-slate-400">Rp {{ number_format($menu->price, 0, ',', '.') }}</span>
                                             </div>
                                         </div>
                                         <div x-show="checked" class="flex items-center gap-2" x-transition>
                                             <label class="text-xs text-slate-400">Qty:</label>
-                                            <input type="number" name="items[{{ $globalIndex }}][qty]" value="1" min="1" class="w-16 px-2 py-1 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 rounded-lg text-sm text-center">
+                                            <input type="number" name="items[{{ $globalIndex }}][qty]" value="1" min="1" :disabled="!checked" class="w-16 px-2 py-1 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 rounded-lg text-sm text-center">
                                         </div>
                                     </div>
                                     @php $globalIndex++; @endphp
